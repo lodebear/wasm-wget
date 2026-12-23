@@ -34,7 +34,9 @@ as that of the covered work.  */
 #include <unistd.h>
 #include <string.h>
 #include <signal.h>
-#include <spawn.h>
+#ifndef __wasi__
+# include <spawn.h>
+#endif
 #if defined(ENABLE_NLS) || defined(WINDOWS)
 # include <locale.h>
 #endif
@@ -1095,6 +1097,10 @@ prompt_for_password (void)
 static void
 run_use_askpass (char *question, char **answer)
 {
+#ifdef __wasi__
+  fprintf (stderr, _("Cannot run --use-askpass on WASI\n"));
+  exit (WGET_EXIT_GENERIC_ERROR);
+#else
   char tmp[1024];
   pid_t pid;
   int status;
@@ -1159,6 +1165,7 @@ run_use_askpass (char *question, char **answer)
     bytes = p - tmp;
 
   *answer = xmemdup0 (tmp, bytes);
+#endif
 }
 
 /* set the user name and password*/
