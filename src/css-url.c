@@ -60,7 +60,7 @@ typedef struct yy_buffer_state *YY_BUFFER_STATE;
 extern YY_BUFFER_STATE yy_scan_bytes (const char *bytes,int len  );
 extern void yy_delete_buffer (YY_BUFFER_STATE  b);
 extern int yylex (void);
-extern void yylex_destroy(void);
+extern int yylex_destroy(void);
 
 /*
   Given a detected URI token, get only the URI specified within.

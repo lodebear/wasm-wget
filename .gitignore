@@ -112,3 +112,5 @@ fuzz/Makefile.in
 # others
 /tags
 /cscope.out
+
+/build-wasip2/
